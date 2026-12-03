@@ -262,6 +262,10 @@
             padding-top: 10px;
             font-size: x-large;
         }
+        .paper-title {
+            font-weight: 700;
+            color: #1f3b2c;
+        }
         .research-section ul li button{
             padding: 0px;
             margin-top: 10px;
@@ -270,6 +274,9 @@
             font-size: x-large;
             font-weight: 500;
             letter-spacing: 0.01em;
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            transition: background-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
         }
         footer {
             position: fixed;
@@ -310,8 +317,7 @@
 
         .arXiv button {
             border: none;
-            color: #fff;
-            background-color: #b31b1c;
+            --brand: #b31b1c;
             /* color: black;
             background-color: white;
             border: 3px solid #b31b1c; */
@@ -332,8 +338,7 @@
 
         .Manuscript button {
             border: none;
-            color: #fff;
-            background-color: #6fbe94;
+            --brand: #6fbe94;
             /* color: black;
             background-color: white;
             border: 3px solid #b31b1c; */
@@ -353,8 +358,7 @@
 
         .AAAI button {
             border: none;
-            color: #fff;
-            background-color: #1e6292;
+            --brand: #1e6292;
             /* color: black;
             background-color: white;
             border: 3px solid #1e6292; */
@@ -374,8 +378,7 @@
 
         .NeurIPS button {
             border: none;
-            color: #fff;
-            background-color: #68448b;
+            --brand: #68448b;
             padding: 10px 20px;
             text-align: center;
             text-decoration: none;
@@ -392,8 +395,7 @@
 
         .ICLR button {
             border: none;
-            color: #fff;
-            background-color: #c8e21d;
+            --brand: #c8e21d;
             /* color: black;
             background-color: white;
             border: 3px solid #1e6292; */
@@ -413,8 +415,7 @@
 
         .ACM-EC button {
             border: none;
-            color: #fff;
-            background-color: #4b8a8b;
+            --brand: #4b8a8b;
             /* color: black;
             background-color: white;
             border: 3px solid #1e6292; */
@@ -434,11 +435,27 @@
 
         .ACM-STOC button {
             border: none;
-            color: #fff;
-            background-color: #05048c;
+            --brand: #05048c;
             /* color: black;
             background-color: white;
             border: 3px solid #1e6292; */
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .MOR {
+            display: inline;
+        }
+
+        .MOR button {
+            border: none;
+            --brand: #d74118;
             padding: 10px 20px;
             text-align: center;
             text-decoration: none;
@@ -455,8 +472,7 @@
 
         .Code button {
             border: none;
-            color: #fff;
-            background-color: #181717;
+            --brand: #181717;
             padding: 10px 20px;
             text-align: center;
             text-decoration: none;
@@ -468,7 +484,7 @@
         }
 
         .Code.Lean button {
-            background-color: #386EE0;
+            --brand: #386EE0;
         }
 
         .Slides {
@@ -477,8 +493,7 @@
 
         .Slides button {
             border: none;
-            color: #ffffff;
-            background-color: #b9d9eb;
+            --brand: #b9d9eb;
             padding: 10px 20px;
             text-align: center;
             text-decoration: none;
@@ -495,8 +510,7 @@
 
         .Poster button {
             border: none;
-            color: #fff;
-            background-color: #6b7280;
+            --brand: #6b7280;
             padding: 10px 20px;
             text-align: center;
             text-decoration: none;
@@ -513,8 +527,7 @@
 
         .abstract button {
             border: none;
-            color: #7a7a7a;
-            background-color: #ffffff;
+            --brand: #8fd1a8;
             /* color: black;
             background-color: white;
             border: 3px solid #1e6292; */
@@ -526,6 +539,40 @@
             margin: 4px 2px;
             cursor: pointer;
             border-radius: 8px;
+        }
+
+        /* Paper link buttons: the venue, arXiv, code (but not Lean) and manuscript links always
+           show their color; the other links share a quiet color and show their own on hover. */
+        :root {
+            --btn-bg: #e3eae4;
+            --btn-text: #334038;
+        }
+        .research-section ul li button:hover,
+        .research-section ul li .abstract button[aria-expanded="true"],
+        .research-section ul li .NeurIPS button,
+        .research-section ul li .ACM-EC button,
+        .research-section ul li .ACM-STOC button,
+        .research-section ul li .MOR button,
+        .research-section ul li .AAAI button,
+        .research-section ul li .ICLR button,
+        .research-section ul li .Manuscript button,
+        .research-section ul li .arXiv button,
+        .research-section ul li .Code:not(.Lean) button {
+            background-color: var(--brand);
+            color: #fff;
+            /* a soft edge keeps the white text readable on every color, light ones included */
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 1px rgba(0, 0, 0, 0.6);
+        }
+        .research-section ul li .NeurIPS button:hover,
+        .research-section ul li .ACM-EC button:hover,
+        .research-section ul li .ACM-STOC button:hover,
+        .research-section ul li .MOR button:hover,
+        .research-section ul li .AAAI button:hover,
+        .research-section ul li .ICLR button:hover,
+        .research-section ul li .Manuscript button:hover,
+        .research-section ul li .arXiv button:hover,
+        .research-section ul li .Code:not(.Lean) button:hover {
+            filter: brightness(1.1);
         }
 
         .research-section ul li .abstract-text p {
@@ -542,6 +589,8 @@
         html[data-theme="dark"] {
             color-scheme: dark;
             --bar-bg: #182a20;
+            --btn-bg: #262e28;
+            --btn-text: #c3ccc4;
         }
         html[data-theme="dark"] body {
             background-color: #151a16;
@@ -552,6 +601,9 @@
         }
         html[data-theme="dark"] footer {
             box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06);
+        }
+        html[data-theme="dark"] .paper-title {
+            color: #cfe8d7;
         }
         html[data-theme="dark"] h2 {
             color: #eef2ee;
@@ -572,11 +624,10 @@
             filter: invert(0.9);
         }
         html[data-theme="dark"] .Code:not(.Lean) button {
-            background-color: #444c56;
+            --brand: #444c56;
         }
         html[data-theme="dark"] .abstract button {
-            color: #b5bdb5;
-            background-color: #252c27;
+            --brand: #2f5a43;
         }
     </style>
     <script>
@@ -718,7 +769,7 @@
                 <h2>Preprints</h2>
                     <ul>
                         <li>
-                            AltGDA Achieves Global <span class="math">𝒪(1/T)</span> Ergodic Convergence in Matrix Games.
+                            <span class="paper-title">AltGDA Achieves Global <span class="math">𝒪(1/T)</span> Ergodic Convergence in Matrix Games.</span>
                             <p>Tianlong Nan, Garud Iyengar, Christian Kroer, Shuvomoy Das Gupta.</p>
                             <div class="arXiv">
                                 <a href="https://arxiv.org/abs/2609.32995" target="_blank" rel="noopener"><button>arXiv</button></a>
@@ -738,7 +789,7 @@
                         <br>
 
                         <li>
-                            Efficient Exploration for Iterative Nash Preference Optimization.
+                            <span class="paper-title">Efficient Exploration for Iterative Nash Preference Optimization.</span>
                             <p>Tianlong Nan, Xiaopeng Li, Christian Kroer, Tianyi Lin.</p>
                             <div class="arXiv">
                                 <a href="https://arxiv.org/abs/2606.01382" target="_blank" rel="noopener"><button>arXiv</button></a>
@@ -758,7 +809,7 @@
                         <br>
 
                         <li>
-                            Two-Timescale Adaptive Memory for CTR Prediction under Temporal Distribution Shift
+                            <span class="paper-title">Two-Timescale Adaptive Memory for CTR Prediction under Temporal Distribution Shift</span>
                             <!-- <p>Tianlong Nan.</p> -->
                             <p> </p>
                             <div class="Manuscript">
@@ -780,7 +831,7 @@
                 <h2>Articles</h2>
                     <ul>
                         <li>
-                            Fully Distributed Tâtonnement for Chores Markets.
+                            <span class="paper-title">Fully Distributed Tâtonnement for Chores Markets.</span>
                             <p><em>Conference on Neural Information Processing Systems</em>, 2026.</p>
                             <p>Bhaskar Ray Chaudhury, Christian Kroer, Ruta Mehta, Tianlong Nan (alphabetical order).</p>
                             <div class="NeurIPS">
@@ -806,7 +857,7 @@
                         <br>
 
                         <li>
-                            Competitive Equilibrium in Labor Economies through the Lens of Goods and Chores Fisher Markets.
+                            <span class="paper-title">Competitive Equilibrium in Labor Economies through the Lens of Goods and Chores Fisher Markets.</span>
                             <p><em>ACM Conference on Economics and Computation</em>, 2026.</p>
                             <p>Bhaskar Ray Chaudhury, Christian Kroer, Ruta Mehta, Tianlong Nan, Zongjun Yang (alphabetical order).</p>
                             <div class="ACM-EC">
@@ -829,7 +880,7 @@
                         <br>
 
                         <li>
-                            Tâtonnement Dynamics for Fisher Markets with Chores. 
+                            <span class="paper-title">Tâtonnement Dynamics for Fisher Markets with Chores.</span> 
                             <p><em>ACM Symposium on Theory of Computing</em>, 2026.</p>
                             <p>Bhaskar Ray Chaudhury, Christian Kroer, Ruta Mehta, Tianlong Nan (alphabetical order).</p>
                             <div class="ACM-STOC">
@@ -865,7 +916,7 @@
                         <br>
 
                         <li>
-                            On the <span class="math">𝒪(1/T)</span> Convergence of Alternating Gradient Descent-Ascent in Bilinear Games. 
+                            <span class="paper-title">On the <span class="math">𝒪(1/T)</span> Convergence of Alternating Gradient Descent-Ascent in Bilinear Games.</span> 
                             <p><em>International Conference on Learning Representations</em>, 2026.</p>
                             <p>Tianlong Nan, Shuvomoy Das Gupta, Garud Iyengar, Christian Kroer.</p>
                             <div class="ICLR">
@@ -895,7 +946,7 @@
                         <br>
 
                         <li>
-                            On the Convergence of Tâtonnement for Linear Fisher Markets. 
+                            <span class="paper-title">On the Convergence of Tâtonnement for Linear Fisher Markets.</span> 
                             <p><em>AAAI Conference on Artificial Intelligence (Oral)</em>, 2025.</p> 
                             <p>Tianlong Nan, Yuan Gao, Christian Kroer.</p>
                             <div class="AAAI">
@@ -925,10 +976,16 @@
                         <br>
 
                         <li>
-                            Competitive Equilibrium for Chores: from Dual Eisenberg-Gale to a Fast, Greedy, LP-based Algorithm.
-                            <p>Major Revision at <em>Mathematics of Operations Research</em>.</p>
+                            <span class="paper-title">Competitive Equilibrium for Chores: from Dual Eisenberg-Gale to a Fast, Greedy, LP-based Algorithm.</span>
+                            <p><em>Mathematics of Operations Research</em>, to appear.</p>
                             <p><em>ACM Conference on Economics and Computation</em>, 2024.</p>
                             <p>Bhaskar Ray Chaudhury, Christian Kroer, Ruta Mehta, Tianlong Nan (alphabetical order).</p>
+                            <div class="MOR">
+                                <button type="button" aria-controls="textFieldDualEgMorNotice" aria-expanded="false" onclick="toggleProceedingNotice(this, 'textFieldDualEgMorNotice')">MOR</button>
+                            </div>
+                            <div id="textFieldDualEgMorNotice" hidden>
+                                The journal version is not available online yet. Please use the arXiv version.
+                            </div>
                             <div class="ACM-EC">
                                 <a href="https://doi.org/10.1145/3670865.3673516" target="_blank"><button>EC</button></a>
                             </div>
@@ -954,7 +1011,7 @@
                         <br>
 
                         <li>
-                            Fast and Interpretable Dynamics for Fisher Markets via Block-Coordinate Updates. 
+                            <span class="paper-title">Fast and Interpretable Dynamics for Fisher Markets via Block-Coordinate Updates.</span> 
                             <p><em>AAAI Conference on Artificial Intelligence (Oral)</em>, 2023.</p>
                             <p>Tianlong Nan, Yuan Gao, Christian Kroer.</p> 
                             <div class="AAAI">
@@ -987,7 +1044,7 @@
                 <h2>Working Papers</h2>
                     <ul>
                         <li>
-                            Convergence of Extragradient SVRG for Variational Inequalities: Error Bounds and Increasing Iterate Averaging. 
+                            <span class="paper-title">Convergence of Extragradient SVRG for Variational Inequalities: Error Bounds and Increasing Iterate Averaging.</span> 
                             <p>Tianlong Nan, Yuan Gao, Christian Kroer.</p>
                             <div class="arXiv">
                                 <a href="https://arxiv.org/abs/2306.01796" target="_blank"><button>arXiv</button></a>
