@@ -585,6 +585,49 @@
             /* font-style: italic */
         }
 
+        /* phones: photo above the bio, smaller text, tighter margins, easier-to-tap buttons */
+        @media (max-width: 700px) {
+            html {
+                /* the bar wraps to two rows on phones, so section links need more room above */
+                scroll-padding-top: 7rem;
+            }
+            main {
+                padding: 1rem 1.1rem;
+            }
+            #profile-pic {
+                float: none;
+                margin: 0 0 0.5rem;
+                padding: 0.5rem 0 0;
+                text-align: center;
+            }
+            #profile-pic img {
+                max-width: min(100%, 220px);
+                border-radius: 56px;
+            }
+            #bio > br:first-child {
+                display: none;
+            }
+            #bio,
+            .contact,
+            .research-section ul li,
+            .research-section ul li p {
+                font-size: large;
+            }
+            .contact {
+                white-space: pre-wrap;
+            }
+            h2 {
+                font-size: 30px;
+            }
+            .research-section ul {
+                padding-left: 1.25rem;
+            }
+            .research-section ul li button {
+                font-size: 17px;
+                padding: 4px 10px;
+            }
+        }
+
         /* night mode colors */
         html[data-theme="dark"] {
             color-scheme: dark;
