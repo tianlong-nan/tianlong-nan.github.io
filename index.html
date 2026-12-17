@@ -834,41 +834,16 @@
                 <h2>Preprints</h2>
                     <ul>
                         <li>
-                            <span class="paper-title">AltGDA Achieves Global <span class="math">𝒪(1/T)</span> Ergodic Convergence in Matrix Games.</span>
-                            <p>Tianlong Nan, Garud Iyengar, Christian Kroer, Shuvomoy Das Gupta.</p>
+                            <span class="paper-title">Logarithmic Regret for Alternating Mirror Descent.</span>
+                            <p>Tianlong Nan, Christian Kroer.</p>
                             <div class="arXiv">
-                                <a href="https://arxiv.org/abs/2609.32995" target="_blank" rel="noopener"><button>arXiv</button></a>
-                            </div>
-                            <div class="Code Lean">
-                                <a href="https://github.com/Shuvomoy/AltGDA-code" target="_blank" rel="noopener"><button>Lean</button></a>
+                                <a href="https://arxiv.org/abs/2611.05243" target="_blank" rel="noopener"><button>arXiv</button></a>
                             </div>
                             <div class="abstract">
-                                <button type="button" aria-controls="textFieldAltGdaGlobalAbstract" aria-expanded="false" onclick="toggleAbstract(this, 'textFieldAltGdaGlobalAbstract')">Abstract</button>
+                                <button type="button" aria-controls="textFieldAltOmdAbstract" aria-expanded="false" onclick="toggleAbstract(this, 'textFieldAltOmdAbstract')">Abstract</button>
                             </div>
-                            <div id="textFieldAltGdaGlobalAbstract" class="abstract-text" hidden>
-                                <p>Alternating gradient descent-ascent (AltGDA) is a simple and practically effective method for solving finite two-player zero-sum matrix games. However, the theory of AltGDA remains limited: existing results either apply only to unconstrained settings or require restrictive assumptions on the equilibrium in constrained settings. We show that AltGDA converges globally at an <span class="math">𝒪(1/T)</span> ergodic rate in every finite two-player zero-sum matrix game.</p>
-                                <p>Unlike prior results, our guarantee holds for every initialization and every horizon <span class="math">T</span>: the uniform averages of the AltGDA iterates satisfy an <span class="math">𝒪(1/T)</span> duality-gap bound. Our proof is inspired by numerical results obtained using a novel performance estimation programming (PEP) framework for Lyapunov function search over compact convex sets. Additionally, we provide simple counterexamples showing that the last-iterate duality gap of AltGDA does not converge to zero.</p>
-                                <p>This justifies why averaging of iterates is indeed necessary to achieve an <span class="math">𝒪(1/T)</span> rate. We have formalized and machine-checked our global ergodic convergence result in Lean 4.</p>
-                            </div>
-                        </li>
-                        <br>
-
-                        <li>
-                            <span class="paper-title">Efficient Exploration for Iterative Nash Preference Optimization.</span>
-                            <p>Tianlong Nan, Xiaopeng Li, Christian Kroer, Tianyi Lin.</p>
-                            <div class="arXiv">
-                                <a href="https://arxiv.org/abs/2606.01382" target="_blank" rel="noopener"><button>arXiv</button></a>
-                            </div>
-                            <div class="Code">
-                                <a href="https://github.com/ntlfi/ENPO" target="_blank" rel="noopener"><button>Code</button></a>
-                            </div>
-                            <div class="abstract">
-                                <button type="button" aria-controls="textFieldEnpoAbstract" aria-expanded="false" onclick="toggleAbstract(this, 'textFieldEnpoAbstract')">Abstract</button>
-                            </div>
-                            <div id="textFieldEnpoAbstract" class="abstract-text" hidden>
-                                <p>Preference alignment is central to improving large language models (LLMs), but reward-based formulations can be restrictive when human preferences are non-transitive. Nash learning from human feedback (NLHF) addresses this limitation by modeling alignment as a preference game and seeking a Nash equilibrium. However, the learning-theoretic foundations of scalable NLHF remain limited: existing regret guarantees rely on explicit preference-model estimation and minimax oracles, whereas simpler iterative methods lack such guarantees. We study online iterative NLHF and identify exploration as a key obstacle.</p>
-                                <p>First, we show that standard iterative NLHF can incur an exponential dependence on the inverse KL-regularization parameter, demonstrating that implicit exploration through policy updates can be insufficient. We then propose Exploratory Nash Preference Optimization (ENPO), which combines a SFT-type regularization with adversarial policy exploration. ENPO eliminates this exponential dependence without requiring minimax oracles or explicit preference-model estimation. We further introduce <em>Bonus-Explorer ENPO</em> (BENPO), which uses additional oracles to achieve an <span class="math">O(log T)</span> regret bound.</p>
-                                <p>Finally, we develop <em>Direct ENPO</em> (DENPO), a practical variant of ENPO for fine-tuning LLMs. Experiments with <code>Llama-3-8B-Instruct</code> demonstrate consistent improvements over the evaluated RLHF and NLHF baselines across multiple benchmarks.</p>
+                            <div id="textFieldAltOmdAbstract" class="abstract-text" hidden>
+                                <p>Alternating online mirror descent (AltOMD) is a simple learning rule for zero-sum games, which improves upon simultaneous OMD numerically and theoretically. Previous work obtained <span class="math">𝒪(T<sup>1/3</sup>)</span> and <span class="math">𝒪(T<sup>1/5</sup>)</span> regret bounds for AltOMD, by leveraging modified-energy-function-based analyses. However, settling whether AltOMD achieves near-constant regret has remained an open question. In this paper we resolve the question of whether AltOMD achieves near-constant regret in the affirmative. In particular, we show an <span class="math">𝒪(log(T))</span> regret bound on the sum of the players' external regrets for any two-player zero-sum bilinear game with compact convex strategy sets, under mild regularity assumptions on the regularizers. We verify that our assumptions hold for the negative entropy regularizer, thereby obtaining logarithmic regret for the alternating multiplicative weights updates algorithm. The regret bound also yields an <span class="math">𝒪(log(T)/T)</span> duality gap bound for the averaged strategies.</p>
                             </div>
                         </li>
                         <br>
@@ -896,6 +871,60 @@
                 <h2>Articles</h2>
                     <ul>
                         <li>
+                            <span class="paper-title">Efficient Exploration for Iterative Nash Preference Optimization.</span>
+                            <p><em>International Conference on Learning Representations</em>, 2027.</p>
+                            <p>Tianlong Nan, Xiaopeng Li, Christian Kroer, Tianyi Lin.</p>
+                            <div class="ICLR">
+                                <button type="button" aria-controls="textFieldEnpoProceedings" aria-expanded="false" onclick="toggleProceedingNotice(this, 'textFieldEnpoProceedings')">ICLR</button>
+                            </div>
+                            <div id="textFieldEnpoProceedings" hidden>
+                                The ICLR 2027 proceedings are not available online yet. Please use the arXiv version.
+                            </div>
+                            <div class="arXiv">
+                                <a href="https://arxiv.org/abs/2606.01382" target="_blank" rel="noopener"><button>arXiv</button></a>
+                            </div>
+                            <div class="Code">
+                                <a href="https://github.com/ntlfi/ENPO" target="_blank" rel="noopener"><button>Code</button></a>
+                            </div>
+                            <div class="abstract">
+                                <button type="button" aria-controls="textFieldEnpoAbstract" aria-expanded="false" onclick="toggleAbstract(this, 'textFieldEnpoAbstract')">Abstract</button>
+                            </div>
+                            <div id="textFieldEnpoAbstract" class="abstract-text" hidden>
+                                <p>Preference alignment is central to improving large language models (LLMs), but reward-based formulations can be restrictive when human preferences are non-transitive. Nash learning from human feedback (NLHF) addresses this limitation by modeling alignment as a preference game and seeking a Nash equilibrium. However, the learning-theoretic foundations of scalable NLHF remain limited: existing regret guarantees rely on explicit preference-model estimation and minimax oracles, whereas simpler iterative methods lack such guarantees. We study online iterative NLHF and identify exploration as a key obstacle.</p>
+                                <p>First, we show that standard iterative NLHF can incur an exponential dependence on the inverse KL-regularization parameter, demonstrating that implicit exploration through policy updates can be insufficient. We then propose Exploratory Nash Preference Optimization (ENPO), which combines a SFT-type regularization with adversarial policy exploration. ENPO eliminates this exponential dependence without requiring minimax oracles or explicit preference-model estimation. We further introduce <em>Bonus-Explorer ENPO</em> (BENPO), which uses additional oracles to achieve an <span class="math">O(log T)</span> regret bound.</p>
+                                <p>Finally, we develop <em>Direct ENPO</em> (DENPO), a practical variant of ENPO for fine-tuning LLMs. Experiments with <code>Llama-3-8B-Instruct</code> demonstrate consistent improvements over the evaluated RLHF and NLHF baselines across multiple benchmarks.</p>
+                            </div>
+                        </li>
+                        <br>
+
+                        <li>
+                            <span class="paper-title">AltGDA Achieves Global <span class="math">𝒪(1/T)</span> Ergodic Convergence in Matrix Games.</span>
+                            <p><em>International Conference on Learning Representations</em>, 2027.</p>
+                            <p>Tianlong Nan, Garud Iyengar, Christian Kroer, Shuvomoy Das Gupta.</p>
+                            <div class="ICLR">
+                                <button type="button" aria-controls="textFieldAltGdaGlobalProceedings" aria-expanded="false" onclick="toggleProceedingNotice(this, 'textFieldAltGdaGlobalProceedings')">ICLR</button>
+                            </div>
+                            <div id="textFieldAltGdaGlobalProceedings" hidden>
+                                The ICLR 2027 proceedings are not available online yet. Please use the arXiv version.
+                            </div>
+                            <div class="arXiv">
+                                <a href="https://arxiv.org/abs/2609.32995" target="_blank" rel="noopener"><button>arXiv</button></a>
+                            </div>
+                            <div class="Code Lean">
+                                <a href="https://github.com/Shuvomoy/AltGDA-code" target="_blank" rel="noopener"><button>Lean</button></a>
+                            </div>
+                            <div class="abstract">
+                                <button type="button" aria-controls="textFieldAltGdaGlobalAbstract" aria-expanded="false" onclick="toggleAbstract(this, 'textFieldAltGdaGlobalAbstract')">Abstract</button>
+                            </div>
+                            <div id="textFieldAltGdaGlobalAbstract" class="abstract-text" hidden>
+                                <p>Alternating gradient descent-ascent (AltGDA) is a simple and practically effective method for solving finite two-player zero-sum matrix games. However, the theory of AltGDA remains limited: existing results either apply only to unconstrained settings or require restrictive assumptions on the equilibrium in constrained settings. We show that AltGDA converges globally at an <span class="math">𝒪(1/T)</span> ergodic rate in every finite two-player zero-sum matrix game.</p>
+                                <p>Unlike prior results, our guarantee holds for every initialization and every horizon <span class="math">T</span>: the uniform averages of the AltGDA iterates satisfy an <span class="math">𝒪(1/T)</span> duality-gap bound. Our proof is inspired by numerical results obtained using a novel performance estimation programming (PEP) framework for Lyapunov function search over compact convex sets. Additionally, we provide simple counterexamples showing that the last-iterate duality gap of AltGDA does not converge to zero.</p>
+                                <p>This justifies why averaging of iterates is indeed necessary to achieve an <span class="math">𝒪(1/T)</span> rate. We have formalized and machine-checked our global ergodic convergence result in Lean 4.</p>
+                            </div>
+                        </li>
+                        <br>
+
+                        <li>
                             <span class="paper-title">Fully Distributed Tâtonnement for Chores Markets.</span>
                             <p><em>Conference on Neural Information Processing Systems</em>, 2026.</p>
                             <p>Bhaskar Ray Chaudhury, Christian Kroer, Ruta Mehta, Tianlong Nan (alphabetical order).</p>
@@ -913,6 +942,9 @@
                             </div>
                             <div class="abstract">
                                 <button type="button" aria-controls="textFieldDistributedChoresAbstract" aria-expanded="false" onclick="toggleAbstract(this, 'textFieldDistributedChoresAbstract')">Abstract</button>
+                            </div>
+                            <div class="Poster">
+                                <a href="posters/fully-distributed-tatonnement-for-chores-markets.pdf" target="_blank" rel="noopener"><button>Poster</button></a>
                             </div>
                             <div id="textFieldDistributedChoresAbstract" class="abstract-text" hidden>
                                 <p>We study price-adjustment dynamics for computing competitive equilibria (CE) in Fisher markets with chores. Unlike in classical goods markets, prices in chores markets are payments for taking on undesirable tasks, and natural excess-demand dynamics can fail; even the naïve analogue of Walrasian tâtonnement may diverge. Recent work of Chaudhury et al. [2025] overcomes this obstacle via relative tâtonnement, which subtracts the average excess-demand signal from the excess demand vector. This recovers convergence, but at the cost of coupling the price updates across all chores. This leaves open whether such global coupling is inherent, or whether convergent tâtonnement can be recovered through a genuinely local update in which each chore reacts only to its own excess demand.</p>
@@ -1140,7 +1172,7 @@
         </main>
     </div>
     <footer>
-        <p>Last updated on Dec 3, 2026.</p>
+        <p>Last updated on Dec 17, 2026.</p>
     </footer>
 </body>
 </html>
